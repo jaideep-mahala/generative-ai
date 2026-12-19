@@ -1,0 +1,22 @@
+[
+  {
+    "source": "payment-runbook.md",
+    "text": "Payment service HTTP 503 indicates that the service or an upstream dependency is temporarily unavailable. Inspect service and pod health, endpoint availability, recent deployments, and the database connection pool. Check pool usage, timeout logs and database connectivity. Do not infer the root cause from status code alone."
+  },
+  {
+    "source": "INC-001.md",
+    "text": "Historical incident INC-001: payment API returned HTTP 503 intermittently. Logs showed connection acquisition timeouts and the database connection pool was saturated. In that incident the team identified long-running transactions and resolved the incident by correcting those transactions. Current incidents require independent confirmation."
+  },
+  {
+    "source": "kubernetes-runbook.md",
+    "text": "Readiness probe failures may remove a pod from service endpoints and lead to upstream unavailability. Review readiness events, application startup logs and endpoint health. Confirm the deployment and namespace before investigating."
+  },
+  {
+    "source": "deployment-guide.md",
+    "text": "The payment service is deployed using a Kubernetes Deployment. The release process uses staging validation and rolling updates. Configuration changes are reviewed before promotion."
+  },
+  {
+    "source": "inventory-runbook.md",
+    "text": "Inventory synchronization jobs run periodically. Job lag is measured using the age of the last successfully processed inventory event."
+  }
+]
