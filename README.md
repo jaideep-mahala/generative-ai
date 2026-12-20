@@ -118,7 +118,6 @@ Open a notebook and run its cells in order. Some notebooks may require:
 
 ## Notes
 
-- The included knowledge base is fictional demonstration data.
 - Historical incidents are examples, not proof of a live system's root cause.
 - RAG model answers should be treated as draft evidence that requires verification.
 - Fine-tuning examples can consume significant disk space and GPU memory.
