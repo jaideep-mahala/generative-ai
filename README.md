@@ -1,8 +1,11 @@
 # Generative AI Learning Repository
 
-A hands-on collection of small, runnable examples and notebooks covering
-generative AI, AI agents, CrewAI, retrieval-augmented generation (RAG), model
-fine-tuning, and lightweight AI application deployment.
+A hands-on learning lab for generative AI and agentic systems: explore Hugging
+Face model fine-tuning with supervised learning, PEFT, LoRA, and QLoRA; build
+RAG workflows with LangChain, LangGraph, and LlamaIndex; and experiment with
+CrewAI agents, MCP, A2A concepts, and n8n automation. Runnable Python lessons
+and notebooks also demonstrate AI app and API deployment with Gradio,
+Streamlit, and FastAPI, plus integrations with OpenAI and Gemini.
 
 This repository is a learning lab, not one integrated application or a
 production-ready platform. The numbered Python lessons favor deterministic
