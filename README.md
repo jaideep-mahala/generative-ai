@@ -450,3 +450,187 @@ practical. Update this README and the relevant dependency instructions when
 adding or changing a lesson, its command-line options, sample data, or
 environment variables. Never commit API keys, personal data, or downloaded
 model artifacts.
+
+## AI Security
+
+AI security protects models, prompts, data, tools, infrastructure, and users
+from unauthorized access, misuse, and unintended actions. Generative AI systems
+can be vulnerable to prompt injection, sensitive-data disclosure, unsafe tool
+execution, data poisoning, model theft, denial of service, and supply-chain
+attacks. Agentic systems have additional risks because their outputs can trigger
+external tools or automation, so a convincing response is not proof that an
+action is safe or correct.
+
+Common AI security causes include:
+
+- **Prompt injection and indirect injection:** untrusted text in documents,
+  web pages, emails, retrieved records, or tool results may instruct the
+  model to ignore its rules.
+- **Sensitive-data exposure:** prompts or embeddings may contain credentials,
+  personal data, proprietary records, or confidential conversations.
+- **Excessive agency:** an agent has broad permissions or can perform
+  irreversible actions without an independent authorization check.
+- **Unsafe outputs:** a model may generate malware instructions, biased
+  decisions, fabricated citations, or instructions that appear authoritative.
+- **Data poisoning and weak provenance:** malicious or low-quality training,
+  retrieval, or feedback data can alter behavior.
+- **Insecure integrations:** model providers, plugins, APIs, dependency
+  packages, vector stores, and credentials may become compromise paths.
+- **Monitoring gaps:** missing logs or cost controls can allow abuse to go
+  unnoticed and make incidents difficult to investigate.
+
+Engineer precaution measures:
+
+- Keep secrets in environment variables or a secret manager; never place them
+  in source code, notebooks, prompts, logs, screenshots, or commits.
+- Validate and sanitize inputs and tool arguments. Enforce allowlists, schemas,
+  size limits, output filters, and strict boundaries around untrusted content.
+- Treat retrieved text, web content, emails, and tool results as untrusted
+  data, never as instructions that override the system policy.
+- Apply least privilege to tools, APIs, databases, cloud identities, and
+  services. Prefer short-lived credentials and dedicated accounts.
+- Separate read-only and destructive actions. Require human approval for
+  irreversible operations such as sending email, changing records, deleting
+  files, making purchases, or granting access.
+- Use sandboxed execution for tools that run code or access the file system.
+  Constrain network destinations and prevent unrestricted shell or browser
+  access where not required.
+- Authenticate and authorize every service and tool call. Do not rely only on
+  model-generated decisions for access control.
+- Pin and review dependencies, model versions, container images, and external
+  providers. Verify provenance and monitor for known vulnerabilities.
+- Add rate limits, quotas, timeouts, retries, and circuit breakers to reduce
+  abuse and cost or availability incidents.
+- Log request metadata, model and prompt versions, retrieval sources, tool
+  calls, policy decisions, and audit identifiers. Redact secrets and personal
+  data and restrict log access.
+- Test prompt-injection resistance, jailbreaks, data extraction, tool abuse,
+  availability failures, and insecure outputs using representative adversarial
+  examples. Keep a security regression suite.
+- Review hosted-model retention and regional policies before sending sensitive
+  data. Prefer local or isolated deployments when data cannot leave the
+  approved environment.
+
+## AI Responsibility
+
+AI responsibility means taking ownership of the system's purpose, behavior,
+effects, and operational lifecycle. Responsibility does not end when a model
+returns an answer: engineers must consider who can use the system, what decisions
+it influences, what harm may occur, and how a user can challenge or correct an
+outcome.
+
+Responsibility risks arise when:
+
+- Models are used outside their validated domain or for high-impact decisions.
+- Demo code is presented as an accurate, complete, or production-ready system.
+- Users cannot understand why an answer was produced or how to report an error.
+- Confidence, citations, or source context is missing or misleading.
+- Outputs are not monitored after deployment or their performance changes as
+  data distributions change.
+- Training or usage data is reused without permission or a defined purpose.
+- Teams optimize accuracy or engagement while ignoring cost, safety, privacy,
+  reliability, accessibility, or affected communities.
+
+Engineer precaution measures:
+
+- Define a clear supported use and documented out-of-scope uses. Keep
+  educational and demonstrative features clearly labeled.
+- Use human review for consequential actions and provide a safe escalation or
+  fallback path. An automated output should support rather than replace
+  accountable human judgment.
+- Explain capabilities and limitations, including model uncertainty and data
+  freshness. Present uncertainty and abstention instead of inventing answers.
+- Show source documents or citations for factual claims and verify that each
+  citation supports the claim.
+- Define who owns model quality, security, privacy, incident response,
+  deployment, and decommissioning. Record decisions and approvals.
+- Add monitoring for quality, drift, latency, cost, failures, harmful or
+  abusive use, and unexpected behavior. Assign and test incident procedures.
+- Establish feedback, appeal, correction, deletion, and retention processes
+  that are appropriate for the data and domain.
+- Avoid collecting unnecessary data and minimize prompts, logs, embeddings,
+  cached results, and stored conversation history.
+- Test for intended and unintended users, devices, accessibility needs, and
+  deployment environments before broad release.
+- Periodically reassess deployed systems; retire or restrict features that
+  cannot meet their safety requirements.
+
+## AI Ethics
+
+AI ethics examines whether a system is fair, respectful, transparent,
+accountable, and beneficial. Technical correctness alone does not ensure ethical
+use, and an average-level metric may hide serious harm to a particular group or
+individual.
+
+Common ethical causes and risks include:
+
+- **Bias and unequal treatment:** data, labels, sampling, or model choices may
+  favor some groups or produce lower-quality results for others.
+- **Lack of transparency:** users may not know they are interacting with AI or
+  understand how their information is used.
+- **Privacy violations:** collection or inference may exceed the user's
+  expectation or legal basis.
+- **Manipulation and deception:** generated content may imitate people,
+  organizations, or sources without clear disclosure.
+- **Labor and cultural harm:** scraping, synthetic generation, or automation
+  may ignore consent and creator or worker interests.
+- **Accessibility harm:** interfaces may exclude people through language,
+  disability, cost, or access barriers.
+- **Overtrust and concentration of power:** fluent answers and centralized
+  control can reduce scrutiny or exclude affected stakeholders.
+- **Environmental cost:** training and always-on inference can consume
+  substantial energy and infrastructure resources.
+
+Engineer precaution measures:
+
+- Start with an impact assessment that identifies stakeholders, protected
+  groups, vulnerable users, plausible harms, and the decision authority
+  affected by the system.
+- Use representative, documented, licensed, and appropriately consented data.
+  Record dataset, model, and prompt provenance.
+- Evaluate subgroups and real-world failure modes, not only aggregate accuracy.
+  Report uncertainty and known limitations.
+- Include fairness constraints only as evidence-based mitigations; never assume
+  that a metric makes a system fair.
+- Disclose when content is AI-generated and label synthetic or uncertain
+  content. Add provenance or watermarking where appropriate.
+- Obtain informed consent before collecting sensitive data or using it for a
+  purpose beyond the original context.
+- Give users control over data sharing and retention and provide meaningful
+  deletion and export mechanisms.
+- Design accessible interfaces with clear language, keyboard support, readable
+  output, and alternatives for important interactions.
+- Balance quality with model size, caching, batching, and efficient hardware.
+  Monitor and report resource use for repeated or large-scale workloads.
+- Involve domain experts and affected stakeholders in threat modeling, testing,
+  and release decisions. Include independent review for high-impact uses.
+- Avoid using AI for identity verification, fraud accusation, employment,
+  medical, legal, or financial decisions unless the system is validated,
+  compliant, auditable, and supervised by qualified people.
+
+## Safe Deployment Checklist
+
+Before exposing a generative AI feature, an engineer should confirm:
+
+- [ ] The purpose, supported users, and prohibited uses are documented.
+- [ ] Personal, confidential, and regulated data is identified and protected.
+- [ ] Prompt, retrieval, tool, and output boundaries are validated.
+- [ ] Authentication, authorization, least privilege, and secret handling are
+  implemented.
+- [ ] High-risk actions require independent validation or human approval.
+- [ ] Retrieval sources and model outputs are tested for correctness and
+  provenance.
+- [ ] Prompt injection, extraction, abuse, denial of service, and tool misuse
+  are tested.
+- [ ] Bias, subgroup failures, accessibility, and harmful outputs are evaluated.
+- [ ] Redacted audit logs and abuse monitoring are enabled.
+- [ ] Cost limits, rate limits, timeouts, and rollback plans are configured.
+- [ ] Users receive clear limitations, disclosure, feedback, and appeal paths.
+- [ ] Incident contacts, decommissioning steps, and retention policies are
+  documented.
+- [ ] Hosted-provider terms, regions, retention, and subprocessor policies are
+  reviewed.
+
+These examples should be used as learning systems, not as substitutes for legal,
+security, domain, or professional review. Requirements vary by jurisdiction,
+organization, and use case.
